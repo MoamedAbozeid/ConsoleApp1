@@ -17,197 +17,378 @@ namespace ConsoleApp1
         {
             {
 
-                #region Q1
+                #region Question 1
 
-                // Q1. Create a Book class with a Title (string) and Pages (int).
+            السؤال:
 
-                // Create a Book object and store it in a variable of type object. Print it.
-                Book book = new Book ();
-                object objBook = book;
-                Console.WriteLine(objBook);
-                    
-                 #endregion
+                Answer the following questions:
 
-                #region Q2
+           a) What is the difference between a class and a struct?
 
-                // Q2. Using the Book class above, print the result of calling ToString(),
+             الإجابة:
 
-                // Equals() (compare book with itself), GetHashCode(), and GetType() on book.
+          // cllass ,struct هما نوعان من أنواع البيانات في C#، لكن هناك اختلافات بينهما
 
-                Console.WriteLine(book.ToString());
+                  //الـ class يعتبر Reference Type، بينما الـ struct يعتبر Value Type.
 
-                Console.WriteLine(book.Equals(book));
+                  //عند نسخ struct يتم نسخ قيمة البيانات نفسها، لذلك كل متغير يكون له نسخة مستقلة.
 
-                Console.WriteLine(book.GetHashCode());
+            //اما عند نسخ class يتم نسخ الـ Reference الذي يشير إلى الـ Object، لذلك يمكن أن يشير أكثر من متغير إلى نفس الـ Object.
 
-                Console.WriteLine(book.GetType());
+⸻
 
-                #endregion
+            b) Why are classes more suitable than structs for large applications?
 
-                #region Q3
+         الإجابة:
 
-                // Q3. Look at the line below. Is it a compile-time error, a runtime error,
+                  //الـ Classes تكون أنسب في التطبيقات الكبيرة لأنها تدعم Inheritance و Polymorphism و Encapsulation بشكل أفضل، وتسمح بإنشاء علاقات بين الكلاسات وإعادة استخدام الكود.
 
-                // or a logical error? Fix it.
+                          //أما ال struct فهي مناسبة أكثر للبيانات الصغيرة التي تمثل قيمة واحدة أو Value Object.
 
-                // int pages = "464";
+#endregion
 
-                // This is a compile-time error because "464" is a string.
+            public class Shipment
 
-                int pages = 464;
+        {
 
-                Console.WriteLine(pages);
+            public string TrackingCode { get; set; }
 
-                #endregion
-
-                #region Q4
-
-                // Q4. Write code that divides 10 by 0 inside a try block,
-
-                // catches the exception, prints "Cannot divide by zero",
-
-                // and then prints "Done" in a finally block.
-
-                try
-
-                {
-
-                    int zero = 0;
-
-                    int result = 10 / zero;
-
-                }
-
-                catch (DivideByZeroException)
-
-                {
-
-                    Console.WriteLine("Cannot divide by zero");
-
-                }
-
-                finally
-
-                {
-
-                    Console.WriteLine("Done");
-
-                }
-
-                #endregion
-
-                #region Q5
-
-                // Q5. Declare an int pages = 300;
-
-                // then store it in a double variable without using a cast.
-
-                int pages5 = 300;
-
-                double doublePages = pages5;
-
-                Console.WriteLine(doublePages);
-
-                #endregion
-
-                #region Q6
-
-                // Q6. Declare a double price = 49.99;
-
-                // then convert it into an int using a cast.
-
-                double price = 49.99;
-
-                int intPrice = (int)price;
-
-                Console.WriteLine(intPrice);
-
-                #endregion
-
-                #region Q7
-
-                // Q7. Given string pagesText = "464",
-
-                // convert it into an int using the Convert class.
-
-                string pagesText = "464";
-
-                int pages7 = Convert.ToInt32(pagesText);
-
-                Console.WriteLine(pages7);
-
-                #endregion
-
-                #region Q8
-
-                // Q8. Given string yearText = "2023", convert it using int.Parse().
-
-                // Then given string badText = "abc", use int.TryParse() to safely try
-
-                // converting it, and print "Invalid number" if it fails.
-
-                string yearText = "2023";
-
-                int year = int.Parse(yearText);
-
-                Console.WriteLine(year);
-
-                string badText = "abc";
-
-                if (int.TryParse(badText, out int number))
-
-                {
-
-                    Console.WriteLine(number);
-
-                }
-
-                else
-
-                {
-
-                    Console.WriteLine("Invalid number");
-
-                }
-
-                #endregion
-
-                #region Q9
-
-                // Q9. Given int pages = 464, convert it into a string using ToString()
-
-                // and print its type using GetType() to prove it's now a string.
-
-                int pages9 = 464;
-
-                string pagesString = pages9.ToString();
-
-                Console.WriteLine(pagesString);
-
-                Console.WriteLine(pagesString.GetType());
-
-                #endregion
-
-                #region Q10
-
-                // Q10. Declare int copies = 100, Box it into an object variable,
-
-                // then unbox it back into a new int variable, and print both.
-
-                int copies = 100;
-
-                object boxedCopies = copies;
-
-                int unboxedCopies = (int)boxedCopies;
-
-                Console.WriteLine(copies);
-
-                Console.WriteLine(unboxedCopies);
-
-                #endregion
-            }
-            }
         }
+
+        public class ExpressShipment : Shipment
+
+        {
+
+            public decimal ExtraFee { get; set; }
+
+        }
+        a) Which class is the parent class?
+
+        الإجابة:
+
+        // الـ Shipment هي الـ Parent Class لأنها الكلاس التي يتم الوراثة منها.
+
+⸻
+
+           b) Which class is the child class?
+
+      الإجابة:
+
+          //   الـ ExpressShipment هي الـ Child Class لأنها ترث من Shipment.
+
+⸻
+
+             c) What members are inherited by ExpressShipment?
+
+          الإجابة:
+
+            //الـ ExpressShipment ترث أعضاء الـ Shipment،  (TrackingCode)وفي هذا المثال ترث
+
+            d) Why is inheritance better than duplicating the same code in multiple classes?
+
+          الإجابة:
+
+                 //الـ Inheritance أفضل من تكرار نفس الكود لأنها تسمح بإعادة استخدام الكود الموجود في الـ Parent Class.
+
+                 //وبذلك نقلل تكرار الكود، ونجعل البرنامج أسهل في التعديل والصيانة، لأن أي تعديل مشترك يمكن عمله في الـ Parent Class بدلًا من تكراره في أكثر من Class.
+
+           #endregion
+            #region Question 1 – Shipment Class
+
+        المطلوب:
+
+            Reuse your Shipment class from Assignment 01.
+
+           The class should still contain:
+
+         * TrackingCode → string
+          * Description → string
+           * Weight → decimal
+          * DeliveryFee → decimal
+          * Destination → DeliveryAddress
+
+            ويجب الاحتفاظ بكل الـ validation rules الموجودة في Assignment 01.
+
+               كما يجب الاحتفاظ بـ:
+
+             * Constructor Overloading
+               *EstimatedCost property
+                * UpdateDeliveryFee()
+                     * PrintShipment()
+            #endregion
+        #region Question 2 – StandardShipment
+
+          المطلوب:
+            Create a class named StandardShipment that inherits from Shipment.
+            The class does not contain any additional properties.
+            Create a constructor that initializes all inherited members using constructor chaining.
+
+#endregion
+                #region Question 3 – ExpressShipment
+          المطلوب:
+            Create a class named ExpressShipment that inherits from Shipment.
+            The class contains an additional property:
+            * ExtraFee → decimal
+            The class overrides the EstimatedCost property to include the ExtraFee in the calculation.
+            Create a constructor that initializes all inherited members and the ExtraFee using constructor chaining
+        Great a constructor that initializes all inherited members and the ExtraFee using constructor chaining
+    #endregion
+       #region Question 4 – InternationalShipment
+
+المطلوب:
+
+            Create a class named InternationalShipment that inherits from Shipment.
+
+            Add the following properties:
+            * DestinationCountry → string
+           * CustomsFee → decimal
+
+                 Requirements:
+
+          * DestinationCountry cannot be null, empty, or whitespace.
+         * CustomsFee must be greater than or equal to 0.
+    * Override the EstimatedCost property to include the customs fee.
+        Great a constructor that initializes all inherited members and the new properties using constructor chaining.
+    #endregion
+
+    #region Question 5 – DeliveryCenter Class
+
+          المطلوب:
+
+           Extend your DeliveryCenter class.
+        * The center can store up to 20 shipments.
+      * The Shipment array must be private.
+      * Keep the indexers from Assignment 01.
+      * Keep the AddShipment() method from Assignment 01.
+
+       Add the following methods:
+
+         RemoveShipment
+
+            Searches for a shipment using its tracking code.
+
+            If found:
+
+            * Remove the shipment.
+            * Return true.
+
+             Otherwise:
+
+          * Return false.
+
+           PrintAllShipments
+
+          Print all remaining shipments.
+
+
+    #endregion
+
+    #region Question 6 – Main Program
+
+         المطلوب:
+               #endregion
+
+    #region Question 6 – Main Program
+
+                    المطلوب:
+
+                  في الـ Main يتم إنشاء Delivery Center وإدخال ثلاثة أنواع من الـ Shipments:
+
+                         1. Standard Shipment
+                         2. Express Shipment
+                        3. International Shipment
+
+                 ثم  يتم عرض الـ shipments، وبعد ذلك البحث عن Shipment باستخدام الـ Tracking Code وحذفه، ثم عرض الـ remaining shipments
+
+                Console.Write("Enter Delivery Center Name: ");
+
+    string centerName = Console.ReadLine();
+
+    DeliveryCenter center =
+
+        new DeliveryCenter(centerName);
+
+    DeliveryAddress address1 =
+
+        new DeliveryAddress(
+
+            "Cairo",
+
+            "Tahrir Street",
+
+            10);
+
+    DeliveryAddress address2 =
+
+        new DeliveryAddress(
+
+            "Giza",
+
+            "Faisal Street",
+
+            20);
+
+    DeliveryAddress address3 =
+
+        new DeliveryAddress(
+
+            "Cairo",
+
+            "Nasr City",
+
+            30);
+
+    // Standard Shipment
+
+    StandardShipment standardShipment =
+
+        new StandardShipment(
+
+            "SH001",
+
+            "Laptop",
+
+            3,
+
+            80,
+
+            address1);
+
+    // Express Shipment
+
+    ExpressShipment expressShipment =
+
+        new ExpressShipment(
+
+            "SH002",
+
+            "Mobile Phone",
+
+            2,
+
+            60,
+
+            address2,
+
+            30);
+
+    // International Shipment
+
+    InternationalShipment internationalShipment =
+
+        new InternationalShipment(
+
+            "SH003",
+
+            "Television",
+
+            8,
+
+            120,
+
+            address3,
+
+            "Germany",
+
+            100);
+
+// Add Shipments
+
+if (center.AddShipment(standardShipment))
+
+{
+
+    Console.WriteLine("Shipment Added Successfully.");
+
+}
+
+if (center.AddShipment(expressShipment))
+
+{
+
+    Console.WriteLine("Shipment Added Successfully.");
+
+}
+
+if (center.AddShipment(internationalShipment))
+
+{
+
+    Console.WriteLine("Shipment Added Successfully.");
+
+}
+
+Console.WriteLine();
+
+Console.WriteLine($"Delivery Center: {center.CenterName}");
+
+Console.WriteLine();
+
+Console.WriteLine("=== All Shipments ===");
+
+center.PrintAllShipments();
+
+// Search by Tracking Code
+
+Console.Write("Enter Tracking Code to search: ");
+
+string searchCode = Console.ReadLine();
+
+Shipment foundShipment = center[searchCode];
+
+if (foundShipment != null)
+
+{
+
+    Console.WriteLine("Shipment Found:");
+
+    foundShipment.PrintShipment();
+
+}
+
+else
+
+{
+
+    Console.WriteLine("Shipment Not Found.");
+
+}
+
+// Remove Shipment
+
+Console.WriteLine();
+
+Console.Write("Enter Tracking Code to remove: ");
+
+string removeCode = Console.ReadLine();
+
+if (center.RemoveShipment(removeCode))
+
+{
+
+    Console.WriteLine("Shipment Removed Successfully.");
+
+}
+
+else
+
+{
+
+    Console.WriteLine("Shipment Not Found.");
+
+}
+
+// Remaining Shipments
+
+Console.WriteLine();
+
+Console.WriteLine("Remaining Shipments");
+
+Console.WriteLine("===================");
+
+center.PrintAllShipments();
+
+}
         }
 
            

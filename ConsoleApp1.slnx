@@ -1,5 +1,3 @@
 <Solution>
-  <Project Path="ClassLibrary1/ClassLibrary1.csproj" Id="3069b1f0-cd72-4f62-8efc-9a255a6eda67" />
-  <Project Path="ClassLibrary2/ClassLibrary2.csproj" Id="a74bb14b-8f69-475f-b736-23adc4aa32d2" />
   <Project Path="ConsoleApp1/ConsoleApp1.csproj" />
 </Solution>
