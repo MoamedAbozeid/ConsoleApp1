@@ -238,7 +238,7 @@ namespace ConsoleApp1
 
             30);
 
-    // Standard Shipment//
+    // Standard Shipment//l
 
     StandardShipment standardShipment =
 
